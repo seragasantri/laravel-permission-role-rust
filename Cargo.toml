@@ -1,0 +1,33 @@
+[package]
+name = "laravel-permission-role-rust"
+version = "0.1.0"
+edition = "2024"
+description = "Roles and permissions for Laravel for Rust applications."
+license = "MIT"
+repository = "https://github.com/seragasantri/laravel-permission-role-rust"
+readme = "README.md"
+keywords = ["laravel", "permission", "roles", "authorization", "rbac"]
+categories = ["authentication", "web-programming"]
+
+[lib]
+name = "laravel_permission"
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+# Applications don't need these: their own `laravel-rust` driver features apply to the package too.
+# They let the crate build on its own, as `cargo publish` and docs.rs do.
+[features]
+mysql = ["laravel-rust/database-mysql"]
+postgres = ["laravel-rust/database-postgres"]
+sqlite = ["laravel-rust/database-sqlite"]
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
+
+[dev-dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database-sqlite"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros"] }
